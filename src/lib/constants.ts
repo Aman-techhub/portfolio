@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   github: "https://github.com/Aman-techhub",
   linkedin: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/",
   twitter: "https://x.com/aman_chauhan05",
-  resume: "/resume-aman-chauhan.pdf",
+  resume: "/resume.pdf",
   availableForWork: true,
   location: "India 🇮🇳",
   roles: [

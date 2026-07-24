@@ -229,7 +229,7 @@ export default function Hero() {
             variant="ghost"
           >
             <Download size={16} />
-            Download CV
+            Download Resume
           </MagneticButton>
         </motion.div>
 

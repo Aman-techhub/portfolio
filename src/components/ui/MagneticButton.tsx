@@ -58,6 +58,8 @@ export default function MagneticButton({
         <Tag
           href={href}
           onClick={onClick}
+          target={href ? "_blank" : undefined}
+          rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
           className={cn(
             variant === "primary" ? "btn-primary" : "btn-ghost",
             className
