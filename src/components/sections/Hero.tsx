@@ -133,7 +133,7 @@ export default function Hero() {
     <section
       id="home"
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
-      style={{ background: "var(--bg-void)" }}
+      style={{ background: "#03020D" }}
     >
       {/* Three.js canvas */}
       <div

@@ -51,16 +51,23 @@
 /* ─── RESET ─────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+:root {
+  color-scheme: dark;
+}
+
 html {
   scroll-behavior: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  background-color: #03020D !important;
+  color-scheme: dark !important;
 }
 
 body {
-  background: var(--bg-void);
-  color: var(--text-primary);
+  background-color: #03020D !important;
+  color: var(--text-primary, #EDE9FF) !important;
+  color-scheme: dark !important;
   font-family: var(--font-inter, 'Inter', system-ui, sans-serif);
   overflow-x: hidden;
 }

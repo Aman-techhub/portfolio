@@ -54,10 +54,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable} dark`}
+      style={{ colorScheme: "dark", backgroundColor: "#03020D" }}
       suppressHydrationWarning
     >
-      <body className="min-h-screen antialiased">
+      <body className="min-h-screen antialiased bg-[#03020D] text-[#EDE9FF]" style={{ backgroundColor: "#03020D" }}>
         {children}
       </body>
     </html>
