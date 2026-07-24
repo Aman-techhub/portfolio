@@ -1,7 +1,8 @@
 "use client";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { ACHIEVEMENTS, GITHUB_STATS } from "@/lib/constants";
+import { ExternalLink } from "lucide-react";
+import { ACHIEVEMENTS, CERTIFICATIONS, GITHUB_STATS } from "@/lib/constants";
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
@@ -33,12 +34,12 @@ export default function Achievements() {
           transition={{ duration: 0.7 }}
           className="mb-16 text-center"
         >
-          <div className="section-label justify-center mb-4">Milestones</div>
+          <div className="section-label justify-center mb-4">Milestones & Credentials</div>
           <h2 className="font-bold text-gradient" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
-            Highlights & Achievements
+            Highlights & Certifications
           </h2>
           <p className="mt-4 max-w-lg mx-auto" style={{ color: "var(--text-secondary)" }}>
-            Academic excellence, deployed applications, and continuous engineering growth.
+            Academic excellence, professional job simulations, and verified credentials.
           </p>
         </motion.div>
 
@@ -96,6 +97,81 @@ export default function Achievements() {
             </motion.div>
           ))}
         </div>
+
+        {/* Certifications Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.3, duration: 0.7 }}
+          className="mb-20"
+        >
+          <div className="text-center mb-10">
+            <div className="section-label justify-center mb-3">Professional Development</div>
+            <h3 className="text-2xl md:text-3xl font-bold text-gradient">
+              Certifications & Job Simulations
+            </h3>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {CERTIFICATIONS.map((cert, i) => (
+              <motion.div
+                key={cert.id}
+                initial={{ opacity: 0, y: 40, rotateX: 10 }}
+                animate={inView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
+                transition={{ delay: 0.1 * i + 0.3, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="card p-6 group relative flex flex-col justify-between overflow-hidden"
+                whileHover={{ scale: 1.02, y: -4 }}
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                <div
+                  className="absolute top-0 left-0 right-0 h-px"
+                  style={{ background: `linear-gradient(90deg, transparent, ${cert.color}, transparent)` }}
+                />
+
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-3xl">{cert.badge}</span>
+                    <span className="text-xs font-mono px-2.5 py-1 rounded-full font-semibold"
+                      style={{ background: `${cert.color}15`, color: cert.color, border: `1px solid ${cert.color}30` }}>
+                      {cert.year}
+                    </span>
+                  </div>
+
+                  <h4 className="font-bold text-base mb-1" style={{ color: "var(--text-primary)" }}>
+                    {cert.title}
+                  </h4>
+                  <div className="text-xs font-semibold mb-3" style={{ color: cert.color }}>
+                    {cert.issuer}
+                  </div>
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    {cert.description}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t flex items-center justify-between" style={{ borderColor: "var(--border-faint)" }}>
+                  <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>Verified Credential</span>
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium transition-colors"
+                    style={{ color: "var(--accent)" }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "var(--accent)")}
+                  >
+                    LinkedIn <ExternalLink size={13} />
+                  </a>
+                </div>
+
+                {/* Hover glow */}
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-[inherit]"
+                  style={{ background: `radial-gradient(circle at 50% 0%, ${cert.color}12 0%, transparent 70%)` }}
+                />
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
 
         {/* GitHub Stats */}
         <motion.div

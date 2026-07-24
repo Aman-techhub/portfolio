@@ -268,6 +268,60 @@ export const ACHIEVEMENTS = [
   },
 ];
 
+// ─── CERTIFICATIONS ───────────────────────────────────────
+export const CERTIFICATIONS = [
+  {
+    id: "deloitte-data-analytics",
+    title: "Deloitte Data Analytics Job Simulation",
+    issuer: "Deloitte",
+    description: "Completed hands-on simulation focusing on data analysis, visualization, and business intelligence strategies.",
+    year: "2025",
+    badge: "📊",
+    color: "#10B981",
+    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
+  },
+  {
+    id: "tata-genai-analytics",
+    title: "Tata – GenAI Powered Data Analytics Job Simulation",
+    issuer: "Tata Group",
+    description: "Applied generative AI techniques to solve real-world data analytics challenges and derive actionable insights.",
+    year: "2025",
+    badge: "🤖",
+    color: "#3B82F6",
+    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
+  },
+  {
+    id: "siemens-project-manager",
+    title: "Siemens Mobility – Commercial Project Manager Job Simulation",
+    issuer: "Siemens Mobility",
+    description: "Gained experience in project planning, stakeholder management, and commercial decision-making processes.",
+    year: "2025",
+    badge: "⚙️",
+    color: "#06B6D4",
+    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
+  },
+  {
+    id: "deloitte-cybersecurity",
+    title: "Deloitte Certified Cybersecurity Simulation",
+    issuer: "Deloitte",
+    description: "Developed understanding of security frameworks, threat analysis, and risk mitigation strategies.",
+    year: "2025",
+    badge: "🛡️",
+    color: "#7B5CFA",
+    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
+  },
+  {
+    id: "ai-appreciate-badge",
+    title: "AI Appreciate Badge – AI For All",
+    issuer: "AI For All",
+    description: "Demonstrated foundational knowledge in artificial intelligence concepts and applications.",
+    year: "2025",
+    badge: "🌟",
+    color: "#F59E0B",
+    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
+  },
+];
+
 // ─── GITHUB STATS ─────────────────────────────────────────
 export const GITHUB_STATS = {
   commits: "500+",
