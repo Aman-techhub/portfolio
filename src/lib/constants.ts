@@ -4,8 +4,12 @@
 
 export const SITE_CONFIG = {
   name: "Aman Chauhan",
-  tagline: "Crafting Digital Experiences That Move People",
-  shortBio: "Full-stack developer building real-time web applications, interactive tools, and open-source projects.",
+  headline: "Building AI-Powered Products & Full-Stack Applications.",
+  tagline: "Computer Science Engineering Student & Full-Stack Developer",
+  shortBio:
+    "I'm a Computer Science engineering student passionate about building useful software, full-stack web applications, and AI-powered products. I enjoy solving engineering problems and turning ideas into functional products.",
+  aboutBio:
+    "I'm a Computer Science engineering student interested in full-stack development, Generative AI, and software engineering. I enjoy building practical applications, exploring new technologies, and improving my ability to design and develop reliable software. My focus is on learning through projects and turning technical ideas into useful products.",
   email: "amankumarchauhan480@gmail.com",
   github: "https://github.com/Aman-techhub",
   linkedin: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/",
@@ -14,146 +18,249 @@ export const SITE_CONFIG = {
   availableForWork: true,
   location: "India 🇮🇳",
   roles: [
-    "Full-Stack Developer",
-    "WebRTC & Real-time Dev",
-    "Open Source Builder",
-    "UI/UX Enthusiast",
-    "Three.js Explorer",
+    "Full-Stack Web Developer",
+    "AI Product Engineer",
+    "CS Engineering Student",
+    "WebRTC & Real-Time Web Builder",
+    "Open Source Contributor",
   ],
 };
 
 export const NAV_LINKS = [
-  { label: "Work",         href: "#projects" },
+  { label: "Home",         href: "#home" },
   { label: "About",        href: "#about" },
   { label: "Skills",       href: "#skills" },
+  { label: "Projects",     href: "#projects" },
   { label: "Timeline",     href: "#timeline" },
-  { label: "Achievements", href: "#achievements" },
   { label: "Contact",      href: "#contact" },
 ];
 
 // ─── PROJECTS ─────────────────────────────────────────────
-export const PROJECTS = [
+export interface ProjectItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  color: string;
+  gradient: string;
+  github: string;
+  live?: string;
+  image?: string;
+  icon: string;
+  featured: boolean;
+  year: string;
+  caseStudy?: {
+    problem: string;
+    solution: string;
+    architecture: string;
+    highlights: string[];
+  };
+}
+
+export const PROJECTS: ProjectItem[] = [
   {
     id: "01",
-    title: "Connectra",
-    subtitle: "Real-Time Video Conferencing Platform",
+    title: "InterviewIQ.AI",
+    subtitle: "Full-Stack AI Interview Preparation Application",
     description:
-      "A high-performance WebRTC video conferencing application enabling seamless real-time video, audio, and screen sharing. Built with Node.js and Socket.io signaling, featuring custom room creation, instant messaging, and responsive UI.",
-    tags: ["WebRTC", "React", "Node.js", "Socket.io", "TailwindCSS"],
+      "An intelligent full-stack interview preparation platform designed to help software candidates practice technical and behavioral interviews with real-time AI feedback and performance scoring.",
+    tags: ["React", "Node.js", "Express", "MongoDB", "Generative AI", "Auth"],
     color: "#7B5CFA",
     gradient: "from-violet-600/20 via-indigo-600/10 to-transparent",
-    github: "https://github.com/Aman-techhub/Connectra",
-    live: "https://connectra-pi.vercel.app",
-    image: "/projects/connectra.jpg",
-    icon: "📹",
+    github: "https://github.com/Aman-techhub",
+    icon: "🧠",
     featured: true,
     year: "2026",
+    caseStudy: {
+      problem: "Software candidates struggle to get objective, instant feedback during technical interview preparation.",
+      solution: "Integrated Generative AI SDKs to analyze candidate audio/text answers against technical criteria, providing instant breakdown of strengths and improvement areas.",
+      architecture: "React interactive interface communicating with Express/Node REST backend, MongoDB transcript persistence, and secure JWT authentication.",
+      highlights: [
+        "Real-time answer feedback with LLM integration",
+        "Structured candidate performance dashboards",
+        "Role-specific interview simulation tracks",
+        "Secure MongoDB data persistence"
+      ],
+    },
   },
   {
     id: "02",
-    title: "GupShup",
-    subtitle: "Real-Time Messaging & Chat Application",
+    title: "Resume Xpert",
+    subtitle: "AI-Powered Resume Builder & Formatter",
     description:
-      "An intuitive instant chat application designed for close circles and quick communication. Features real-time message delivery powered by WebSockets, persistent chat channels, dynamic user status, and responsive mobile-first UI.",
-    tags: ["JavaScript", "React", "Node.js", "Express", "Socket.io"],
+      "An AI-assisted resume builder that helps job seekers craft ATS-optimized, professional software engineering resumes with live formatting, customizable templates, and PDF export.",
+    tags: ["React", "Tailwind CSS", "JavaScript", "Resume Templates", "Export"],
     color: "#3B82F6",
     gradient: "from-blue-600/20 via-cyan-600/10 to-transparent",
-    github: "https://github.com/Aman-techhub/GupShup",
-    live: "https://github.com/Aman-techhub/GupShup",
-    image: "/projects/gupshup.jpg",
-    icon: "💬",
-    featured: true,
-    year: "2026",
-  },
-  {
-    id: "03",
-    title: "AI Resume Builder",
-    subtitle: "Smart & Interactive Resume Generator",
-    description:
-      "An intelligent web app that helps job seekers craft professional, ATS-optimized resumes. Features dynamic form sections, live preview rendering, auto-formatting, and intelligent text suggestions.",
-    tags: ["React", "JavaScript", "Node.js", "TailwindCSS", "HTML5"],
-    color: "#818CF8",
-    gradient: "from-indigo-600/20 via-purple-600/10 to-transparent",
     github: "https://github.com/Aman-techhub/Ai-resume-Builder",
     live: "https://github.com/Aman-techhub/Ai-resume-Builder",
-    image: "/projects/ai-resume.jpg",
     icon: "📄",
     featured: true,
     year: "2026",
+    caseStudy: {
+      problem: "Static document editors often output poorly formatted PDFs that fail automated ATS resume screeners.",
+      solution: "Created a real-time reactive layout engine with structured field validation, ATS keyword checking, and client-side high-resolution PDF rendering.",
+      architecture: "Modular React component hierarchy managing dynamic form state with instant live document preview and export utilities.",
+      highlights: [
+        "Live split-screen document preview",
+        "ATS-friendly template layouts",
+        "Dynamic section builder for projects & skills",
+        "Instant PDF compilation & local storage save"
+      ],
+    },
+  },
+  {
+    id: "03",
+    title: "Connectra",
+    subtitle: "Real-Time WebRTC Video Conferencing Platform",
+    description:
+      "A high-performance WebRTC video conferencing application enabling real-time video, audio streaming, screen sharing, instant messaging, and low-latency custom room signaling.",
+    tags: ["WebRTC", "React", "Node.js", "Socket.io", "Tailwind CSS"],
+    color: "#10B981",
+    gradient: "from-emerald-600/20 via-teal-600/10 to-transparent",
+    github: "https://github.com/Aman-techhub/Connectra",
+    live: "https://connectra-pi.vercel.app",
+    icon: "📹",
+    featured: true,
+    year: "2026",
+    caseStudy: {
+      problem: "Existing meeting tools can be heavy and laggy during instant peer-to-peer room connections.",
+      solution: "Leveraged WebRTC peer connection pipelines coordinated by Node.js/Socket.io signaling server for fast room join handshakes.",
+      architecture: "Express signaling backend with WebSocket event dispatchers and React video canvas stream controllers.",
+      highlights: [
+        "Peer-to-peer video & audio transmission",
+        "Screen sharing capability across active rooms",
+        "In-room real-time text chat",
+        "Production deployment on Vercel"
+      ],
+    },
   },
   {
     id: "04",
-    title: "3D Design & Scroll",
-    subtitle: "Interactive 3D Background & Animation",
+    title: "GupShup",
+    subtitle: "Real-Time Messaging & Chat Application",
     description:
-      "A modern interactive web experience combining WebGL rendering with smooth scroll animations. Demonstrates dynamic 3D camera controls, glowing particle effects, and responsive canvas sizing.",
-    tags: ["Three.js", "JavaScript", "WebGL", "GSAP", "CSS3"],
-    color: "#10B981",
-    gradient: "from-emerald-600/20 via-teal-600/10 to-transparent",
-    github: "https://github.com/Aman-techhub/3D-design-Bg",
-    live: "https://github.com/Aman-techhub/3D-design-Bg",
-    image: "/projects/3d-design.jpg",
-    icon: "🌌",
+      "An intuitive instant messaging chat application built with WebSockets, offering persistent messaging channels, active user presence, and responsive mobile-first design.",
+    tags: ["JavaScript", "React", "Node.js", "Express", "Socket.io"],
+    color: "#EC4899",
+    gradient: "from-pink-600/20 via-rose-600/10 to-transparent",
+    github: "https://github.com/Aman-techhub/GupShup",
+    icon: "💬",
     featured: false,
     year: "2026",
+    caseStudy: {
+      problem: "Building reliable real-time message sync across active clients without state conflicts.",
+      solution: "Engineered Socket.io event broadcasting with dynamic room isolation and local message buffer queues.",
+      architecture: "Node.js micro-server providing Socket.io event layer to React chat components.",
+      highlights: [
+        "Sub-millisecond message propagation",
+        "User online/offline status indicators",
+        "Mobile-first responsive chat UI",
+        "Clean event-driven architecture"
+      ],
+    },
   },
   {
     id: "05",
     title: "AssetFlow",
     subtitle: "Asset & Resource Management System",
     description:
-      "A structured asset management tool built to simplify resource tracking, inventory flow, and financial monitoring with real-time state updates and analytical visualizations.",
+      "A structured asset management tool built to simplify inventory tracking, resource allocation, and financial data monitoring with real-time state visualization.",
     tags: ["TypeScript", "React", "Node.js", "REST APIs", "Chart.js"],
     color: "#F59E0B",
     gradient: "from-amber-600/20 via-orange-600/10 to-transparent",
     github: "https://github.com/Aman-techhub/AssetFlow-",
-    live: "https://github.com/Aman-techhub/AssetFlow-",
-    image: "/projects/assetflow.jpg",
     icon: "📊",
     featured: false,
     year: "2026",
   },
   {
     id: "06",
-    title: "ImageEditor.js",
-    subtitle: "Canvas-Based Web Image Studio",
+    title: "3D Design & Scroll",
+    subtitle: "Interactive 3D Background & Animation",
     description:
-      "A client-side image processing application built on HTML5 Canvas. Supports real-time image filters, brightness/contrast adjustments, rotation, cropping, and instant image downloading.",
-    tags: ["JavaScript", "HTML5 Canvas", "CSS3", "Web APIs"],
-    color: "#EC4899",
-    gradient: "from-pink-600/20 via-rose-600/10 to-transparent",
-    github: "https://github.com/Aman-techhub/ImageEditor-js",
-    live: "https://github.com/Aman-techhub/ImageEditor-js",
-    image: "/projects/imageeditor.jpg",
-    icon: "🎨",
+      "A modern web experience combining WebGL rendering with smooth scroll animations, dynamic camera movements, and glowing particle effects.",
+    tags: ["Three.js", "JavaScript", "WebGL", "GSAP", "CSS3"],
+    color: "#818CF8",
+    gradient: "from-indigo-600/20 via-purple-600/10 to-transparent",
+    github: "https://github.com/Aman-techhub/3D-design-Bg",
+    icon: "🌌",
     featured: false,
     year: "2026",
   },
 ];
 
 // ─── SKILLS ───────────────────────────────────────────────
-export const SKILLS = {
-  "Frontend": [
-    { name: "React / Next.js", level: 95, icon: "⚛️" },
-    { name: "TypeScript",      level: 90, icon: "🔷" },
-    { name: "GSAP / Motion",   level: 85, icon: "✨" },
-    { name: "TailwindCSS",     level: 95, icon: "🎨" },
-    { name: "HTML / CSS",      level: 98, icon: "🖥️" },
-  ],
-  "Backend": [
-    { name: "MySQL",           level: 82, icon: "🐬" },
-    { name: "SQL",             level: 85, icon: "📊" },
-    { name: "MongoDB",         level: 80, icon: "🍃" },
-    { name: "Node.js",         level: 88, icon: "🟢" },
-    { name: "Express",         level: 86, icon: "🚂" },
-    { name: "Power BI",        level: 75, icon: "📈" },
-  ],
-  "Creative": [
-    { name: "Canvas / HTML5",  level: 80, icon: "🎨" },
-    { name: "Photoshop",       level: 72, icon: "🖼️" },
-    { name: "MS Word",         level: 90, icon: "📝" },
-    { name: "MS Excel",        level: 88, icon: "📉" },
-  ],
+export interface SkillCategory {
+  title: string;
+  description: string;
+  skills: {
+    name: string;
+    level: "Proficient" | "Advanced" | "Working Knowledge";
+    icon: string;
+    usedIn?: string;
+  }[];
+}
+
+export const SKILL_CATEGORIES: Record<string, SkillCategory> = {
+  "Languages": {
+    title: "Programming Languages",
+    description: "Core languages used for problem solving, software engineering, and web development.",
+    skills: [
+      { name: "JavaScript", level: "Advanced", icon: "🟨", usedIn: "All Web Projects" },
+      { name: "TypeScript", level: "Advanced", icon: "🔷", usedIn: "AssetFlow, Portfolio" },
+      { name: "Python",     level: "Proficient", icon: "🐍", usedIn: "AI Scripting & Data" },
+      { name: "C",          level: "Proficient", icon: "⚙️", usedIn: "Core CS Fundamentals" },
+    ],
+  },
+  "Frontend": {
+    title: "Frontend Engineering",
+    description: "Building responsive, modern, dynamic user interfaces with clean architecture.",
+    skills: [
+      { name: "React",       level: "Advanced", icon: "⚛️", usedIn: "InterviewIQ.AI, Connectra, Resume Xpert" },
+      { name: "Next.js",     level: "Proficient", icon: "▲", usedIn: "Portfolio Engine" },
+      { name: "HTML5",       level: "Advanced", icon: "🌐", usedIn: "Semantic Web Standard" },
+      { name: "CSS3",        level: "Advanced", icon: "🎨", usedIn: "Custom Styling & Canvas" },
+      { name: "Tailwind CSS",level: "Advanced", icon: "🌊", usedIn: "Connectra, Resume Xpert" },
+    ],
+  },
+  "Backend": {
+    title: "Backend Development",
+    description: "Designing RESTful APIs, real-time servers, and authentication workflows.",
+    skills: [
+      { name: "Node.js",     level: "Proficient", icon: "🟢", usedIn: "InterviewIQ.AI, Connectra, GupShup" },
+      { name: "Express",     level: "Proficient", icon: "🚂", usedIn: "REST Services & WebSockets" },
+      { name: "REST APIs",   level: "Advanced", icon: "🔌", usedIn: "Client-Server Communication" },
+    ],
+  },
+  "Databases": {
+    title: "Databases & Storage",
+    description: "Data modeling, relational queries, and document store integration.",
+    skills: [
+      { name: "MongoDB",     level: "Proficient", icon: "🍃", usedIn: "InterviewIQ.AI Data Persistence" },
+      { name: "MySQL",       level: "Proficient", icon: "🐬", usedIn: "Relational Schema Queries" },
+      { name: "SQL",         level: "Proficient", icon: "📊", usedIn: "Database Systems & Queries" },
+    ],
+  },
+  "Tools & Workflow": {
+    title: "Developer Tools & Workflow",
+    description: "Version control, development environments, and analytical reporting.",
+    skills: [
+      { name: "Git",         level: "Advanced", icon: "🌱", usedIn: "Version Control" },
+      { name: "GitHub",      level: "Advanced", icon: "🐙", usedIn: "Repository & Code Hosting" },
+      { name: "VS Code",     level: "Advanced", icon: "💻", usedIn: "Primary Development IDE" },
+      { name: "Power BI",    level: "Working Knowledge", icon: "📈", usedIn: "Data Visualization & Reports" },
+    ],
+  },
+  "AI & ML": {
+    title: "AI & ML Applications",
+    description: "Integrating Generative AI capabilities and AI APIs into practical web products.",
+    skills: [
+      { name: "Generative AI APIs", level: "Proficient", icon: "🤖", usedIn: "InterviewIQ.AI, Resume Xpert" },
+      { name: "Prompt Engineering", level: "Proficient", icon: "💬", usedIn: "AI Response Tuning" },
+    ],
+  },
 };
 
 export const SKILL_NODES = [
@@ -164,13 +271,10 @@ export const SKILL_NODES = [
   { name: "Express",    color: "#888888", size: 1.0 },
   { name: "MongoDB",    color: "#47A248", size: 0.9 },
   { name: "MySQL",      color: "#4479A1", size: 0.9 },
-  { name: "GSAP",       color: "#88CE02", size: 0.9 },
+  { name: "Python",     color: "#3776AB", size: 0.9 },
   { name: "Tailwind",   color: "#06B6D4", size: 0.9 },
-  { name: "SQL",        color: "#F29111", size: 0.8 },
-  { name: "Power BI",   color: "#F2C811", size: 0.8 },
-  { name: "Photoshop",  color: "#31A8FF", size: 0.75 },
-  { name: "Canvas",     color: "#E44D26", size: 0.75 },
-  { name: "Git",        color: "#F05032", size: 0.75 },
+  { name: "Git",        color: "#F05032", size: 0.8 },
+  { name: "GenAI APIs", color: "#7B5CFA", size: 0.9 },
 ];
 
 // ─── TIMELINE ─────────────────────────────────────────────
@@ -180,7 +284,7 @@ export const TIMELINE = [
     type: "education",
     title: "B.Tech in Computer Science & Engineering",
     organization: "Graduation (Pursuing)",
-    description: "Specializing in Full-Stack Web Development, Data Structures & Algorithms, Systems Architecture, and Modern Web Engineering.",
+    description: "Specializing in Full-Stack Web Development, Data Structures & Algorithms, Systems Architecture, and Software Engineering.",
     icon: "🎓",
     color: "#7B5CFA",
   },
@@ -198,7 +302,7 @@ export const TIMELINE = [
     type: "education",
     title: "Class 10th (Secondary School)",
     organization: "CBSE Board",
-    description: "Completed Secondary School CBSE examinations with an aggregate score of 95%.",
+    description: "Completed Secondary School CBSE examinations with distinction score of 95%.",
     icon: "🏆",
     color: "#10B981",
   },
@@ -240,31 +344,31 @@ export const ACHIEVEMENTS = [
     id: "github-repos",
     title: "GitHub Portfolio",
     subtitle: "Public Repositories 🚀",
-    description: "Built & open-sourced 8+ projects ranging from AI Resume Builder to 3D Canvas tools.",
+    description: "Built & open-sourced 8+ software projects across WebRTC, AI tools, and full-stack web.",
     year: "2026",
     badge: "💻",
     color: "#F59E0B",
     stat: "8+ Repos",
   },
   {
-    id: "gupshup-app",
-    title: "GupShup Chat",
-    subtitle: "Real-Time Messaging 💬",
-    description: "Built full-stack instant chat system using Node.js & Socket.io.",
+    id: "interviewiq-app",
+    title: "InterviewIQ.AI",
+    subtitle: "AI Interview Prep 🧠",
+    description: "Architected AI-driven interview feedback system with full-stack MongoDB integration.",
     year: "2026",
-    badge: "💬",
-    color: "#EC4899",
-    stat: "Full-Stack",
+    badge: "🧠",
+    color: "#818CF8",
+    stat: "AI Product",
   },
   {
-    id: "canvas-3d",
-    title: "Creative Web & Canvas",
-    subtitle: "WebGL & 3D Shaders 🌌",
-    description: "Created interactive 3D background scroll systems and browser image editing tools.",
+    id: "resume-xpert",
+    title: "Resume Xpert",
+    subtitle: "Smart Resume Builder 📄",
+    description: "Engineered real-time ATS resume generator with template rendering & PDF export.",
     year: "2026",
-    badge: "🎨",
-    color: "#818CF8",
-    stat: "Three.js",
+    badge: "📄",
+    color: "#EC4899",
+    stat: "Full-Stack",
   },
 ];
 
@@ -349,3 +453,4 @@ export const ACHIEVEMENT_DEFS = [
   { id: "contact",        title: "Let's Connect!",  desc: "Clicked the contact CTA",    icon: "🤝" },
   { id: "resume",         title: "Resume Snatcher", desc: "Downloaded the resume",      icon: "📄" },
 ];
+

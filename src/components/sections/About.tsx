@@ -47,26 +47,22 @@ export default function About() {
               <motion.h2
                 variants={fadeUp}
                 className="text-gradient font-bold mb-6"
-                style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", lineHeight: 1.15 }}
+                style={{ fontSize: "clamp(2rem, 4.5vw, 3.2rem)", lineHeight: 1.15 }}
               >
-                Hi, I'm Aman —<br />
-                a techy guy who<br />
-                builds things that matter.
+                Passionate CS Student & Full-Stack Builder
               </motion.h2>
 
-              <motion.p variants={fadeUp} className="mb-5 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                I'm a full-stack developer studying B.Tech in Computer Science & Engineering. I love
-                crafting digital experiences that live at the intersection of beautiful design and robust
-                engineering — from WebGL interactive tools to full-stack web applications.
+              <motion.p variants={fadeUp} className="mb-5 leading-relaxed text-base md:text-lg" style={{ color: "var(--text-secondary)" }}>
+                I'm a Computer Science engineering student interested in full-stack development, Generative AI, and software engineering. I enjoy building practical applications, exploring new technologies, and improving my ability to design and develop reliable software.
               </motion.p>
 
-              <motion.p variants={fadeUp} className="mb-8 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                Building actively in public on GitHub, I focus on real-time WebRTC communications (Connectra), instant chat applications (GupShup), AI resume tools, and interactive 3D WebGL experiences. I believe the best software feels alive — intuitive, performant, and solving real user needs.
+              <motion.p variants={fadeUp} className="mb-8 leading-relaxed text-base md:text-lg" style={{ color: "var(--text-secondary)" }}>
+                My focus is on learning through projects and turning technical ideas into useful products — ranging from AI interview platforms (InterviewIQ.AI) and ATS resume tools (Resume Xpert) to real-time WebRTC applications (Connectra).
               </motion.p>
 
               {/* Tags */}
               <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-8">
-                {["React", "Next.js", "TypeScript", "Three.js", "Python", "Node.js", "WebGL", "GSAP"].map((t) => (
+                {["Full-Stack Web", "Generative AI", "React", "Node.js", "TypeScript", "MongoDB", "WebRTC", "Python"].map((t) => (
                   <span key={t} className="tag">{t}</span>
                 ))}
               </motion.div>
@@ -74,10 +70,10 @@ export default function About() {
               <motion.div variants={fadeUp}>
                 <a
                   href="#contact"
-                  className="btn-primary inline-flex"
+                  className="btn-primary inline-flex items-center gap-2"
                   onClick={(e) => { e.preventDefault(); document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }); }}
                 >
-                  Let's Talk
+                  Get In Touch
                 </a>
               </motion.div>
             </div>

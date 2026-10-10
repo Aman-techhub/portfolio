@@ -6,6 +6,7 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -13,31 +14,32 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
   variable: "--font-mono",
   weight: ["400", "500", "600"],
+  fallback: ["monospace"],
 });
 
 export const metadata: Metadata = {
-  title: "Aman Chauhan — Full-Stack Developer & Creative Technologist",
+  title: "Aman Chauhan — Software Engineer & Full-Stack Developer",
   description:
-    "Portfolio of Aman Chauhan — full-stack developer, hackathon champion, and creative technologist building immersive web experiences with Next.js, Three.js, and GSAP.",
+    "Portfolio of Aman Chauhan — Computer Science engineering student building AI-powered products, full-stack web applications, and real-time WebRTC tools.",
   keywords: [
-    "developer", "portfolio", "full-stack", "three.js",
-    "nextjs", "react", "hackathon", "internship",
+    "Aman Chauhan", "developer", "portfolio", "full-stack", "AI developer",
+    "software engineer", "React", "Next.js", "Node.js", "WebRTC", "MongoDB",
   ],
   authors: [{ name: "Aman Chauhan" }],
   creator: "Aman Chauhan",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://amanchauhan.dev",
-    title: "Aman Chauhan — Full-Stack Developer",
-    description: "Crafting digital experiences that move people.",
+    url: "https://portfolio-ebon-eight-ud3l5cw2ql.vercel.app/",
+    title: "Aman Chauhan — Software Engineer & Full-Stack Developer",
+    description: "Building AI-Powered Products & Full-Stack Applications.",
     siteName: "Aman Chauhan Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aman Chauhan — Full-Stack Developer",
-    description: "Crafting digital experiences that move people.",
-    creator: "@amanchauhan",
+    title: "Aman Chauhan — Software Engineer & Full-Stack Developer",
+    description: "Building AI-Powered Products & Full-Stack Applications.",
+    creator: "@aman_chauhan05",
   },
   robots: { index: true, follow: true },
 };

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
-import { ArrowDown, Download, Sparkles } from "lucide-react";
+import { ArrowDown, Download, Sparkles, Mail } from "lucide-react";
 import { Github, Linkedin, Twitter } from "@/components/ui/SocialIcons";
 import { SITE_CONFIG } from "@/lib/constants";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -171,10 +171,10 @@ export default function Hero() {
         style={{ paddingTop: "var(--nav-h)" }}
       >
         {/* Available badge */}
-        <motion.div variants={itemVariants} className="mb-8">
+        <motion.div variants={itemVariants} className="mb-6">
           <div className="badge-available">
             <Sparkles size={12} />
-            Available for internships & full-time
+            Available for AI & Full-Stack Opportunities
           </div>
         </motion.div>
 
@@ -183,23 +183,30 @@ export default function Hero() {
           variants={itemVariants}
           className="font-bold leading-[0.95] tracking-tight mb-4"
           style={{
-            fontSize: "clamp(3.5rem, 10vw, 9rem)",
+            fontSize: "clamp(3rem, 8vw, 7.5rem)",
             fontFamily: "'Inter', sans-serif",
           }}
         >
           <span className="text-gradient">
-            <ScrambleText text="Aman" delay={500} />
-          </span>
-          <br />
+            <ScrambleText text="Aman" delay={400} />
+          </span>{" "}
           <span
             className="text-gradient-accent"
             style={{ letterSpacing: "-0.02em" }}
           >
-            <ScrambleText text="Chauhan" delay={700} />
+            <ScrambleText text="Chauhan" delay={600} />
           </span>
         </motion.h1>
 
-        {/* Tagline */}
+        {/* Headline */}
+        <motion.h2
+          variants={itemVariants}
+          className="text-lg sm:text-xl md:text-2xl font-semibold mb-4 text-gradient max-w-2xl"
+        >
+          {SITE_CONFIG.headline}
+        </motion.h2>
+
+        {/* Tagline / Roles */}
         <motion.div variants={itemVariants} className="mb-4">
           <RotatingRole roles={SITE_CONFIG.roles} />
         </motion.div>
@@ -207,37 +214,41 @@ export default function Hero() {
         {/* Bio */}
         <motion.p
           variants={itemVariants}
-          className="max-w-xl text-base md:text-lg mb-10 leading-relaxed"
+          className="max-w-2xl text-base md:text-lg mb-8 leading-relaxed"
           style={{ color: "var(--text-secondary)" }}
         >
           {SITE_CONFIG.shortBio}
         </motion.p>
 
         {/* CTAs */}
-        <motion.div variants={itemVariants} className="flex flex-wrap items-center justify-center gap-4 mb-12">
+        <motion.div variants={itemVariants} className="flex flex-wrap items-center justify-center gap-4 mb-10">
           <MagneticButton
             href="#projects"
             variant="primary"
             onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
           >
-            View My Work
+            Explore My Work
             <ArrowDown size={16} />
           </MagneticButton>
 
-          <MagneticButton
+          <a
             href={SITE_CONFIG.resume}
-            variant="ghost"
+            download="Aman_Chauhan_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost flex items-center gap-2 text-sm px-6 py-3 rounded-full"
           >
             <Download size={16} />
             Download Resume
-          </MagneticButton>
+          </a>
         </motion.div>
 
         {/* Socials */}
         <motion.div variants={itemVariants} className="flex items-center gap-3">
-          <SocialLink href={SITE_CONFIG.github}   icon={Github}   label="GitHub" />
-          <SocialLink href={SITE_CONFIG.linkedin} icon={Linkedin} label="LinkedIn" />
-          <SocialLink href={SITE_CONFIG.twitter}  icon={Twitter}  label="X (Twitter)" />
+          <SocialLink href={SITE_CONFIG.github}   icon={Github}   label="GitHub Profile" />
+          <SocialLink href={SITE_CONFIG.linkedin} icon={Linkedin} label="LinkedIn Profile" />
+          <SocialLink href={`mailto:${SITE_CONFIG.email}`} icon={Mail} label="Email Contact" />
+          <SocialLink href={SITE_CONFIG.twitter}  icon={Twitter}  label="X (Twitter) Profile" />
         </motion.div>
 
         {/* Scroll indicator */}
