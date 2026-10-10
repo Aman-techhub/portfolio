@@ -67,6 +67,17 @@ export interface CaseStudyData {
     explanation: string;
   };
 
+  backendDeployment?: {
+    runtime: string;
+    routes: string[];
+    persistence: string;
+    authentication: string;
+    aiProvider: string;
+    frontendConfig: string;
+    deploymentPath: { label: string; detail: string; kind: "client" | "api" | "data" | "external" }[];
+    renderUrl?: string;
+  };
+
   // E. Challenges & Solutions
   challenges: ChallengeItem[];
 
@@ -94,7 +105,8 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     gradient: "from-violet-600/20 via-indigo-600/10 to-transparent",
     year: "2026",
     featured: true,
-    github: "https://github.com/Aman-techhub",
+    github: "https://github.com/Aman-techhub/InterviewAi",
+    live: "https://interview-ai-eight-theta.vercel.app",
 
     overview: {
       problem:
@@ -216,6 +228,22 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       ],
     },
 
+    backendDeployment: {
+      runtime: "Node.js + Express 5",
+      routes: ["/api/auth", "/api/interview"],
+      persistence: "Mongoose connects to MongoDB through MONGO_URI. Interview reports, users, and blacklisted tokens use dedicated models.",
+      authentication: "Auth routes issue an httpOnly cookie. Protected routes check the cookie, reject blacklisted tokens, and verify JWT_SECRET before attaching the decoded user to the request.",
+      aiProvider: "The backend AI service uses the Groq SDK to generate interview reports and resume output.",
+      frontendConfig: "The Vite frontend reads VITE_API_URL, appends /api, and sends requests with credentials enabled. Vercel also rewrites /api/* requests to the Render service.",
+      deploymentPath: [
+        { label: "Browser", detail: "Vite frontend on Vercel", kind: "client" },
+        { label: "Express API", detail: "Render service", kind: "api" },
+        { label: "MongoDB", detail: "MONGO_URI connection", kind: "data" },
+        { label: "Groq API", detail: "External AI provider", kind: "external" },
+      ],
+      renderUrl: "https://interviewai-icn6.onrender.com",
+    },
+
     challenges: [
       {
         title: "Structuring AI API Responses consistently",
@@ -280,7 +308,6 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     year: "2026",
     featured: true,
     github: "https://github.com/Aman-techhub/Ai-resume-Builder",
-    live: "https://github.com/Aman-techhub/Ai-resume-Builder",
 
     overview: {
       problem:

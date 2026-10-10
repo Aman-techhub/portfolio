@@ -4,10 +4,10 @@ import { motion, useInView } from "framer-motion";
 import { Code2, Rocket, Trophy, Globe } from "lucide-react";
 
 const stats = [
-  { label: "Public Repos",     value: "8+",    icon: Code2 },
-  { label: "10th CBSE",        value: "95%",   icon: Trophy },
-  { label: "12th CBSE",        value: "90%",   icon: Globe },
-  { label: "GitHub Commits",   value: "500+",  icon: Rocket },
+  { label: "Featured Projects", value: "3", icon: Code2 },
+  { label: "AI Products",       value: "2", icon: Rocket },
+  { label: "Real-Time Apps",    value: "2", icon: Globe },
+  { label: "Focus",             value: "Full-Stack", icon: Trophy },
 ];
 
 const containerVariants = {
@@ -53,7 +53,7 @@ export default function About() {
               </motion.h2>
 
               <motion.p variants={fadeUp} className="mb-5 leading-relaxed text-base md:text-lg" style={{ color: "var(--text-secondary)" }}>
-                I'm a Computer Science engineering student interested in full-stack development, Generative AI, and software engineering. I enjoy building practical applications, exploring new technologies, and improving my ability to design and develop reliable software.
+                I&apos;m a Computer Science engineering student interested in full-stack development, Generative AI, and software engineering. I enjoy building practical applications, exploring new technologies, and improving my ability to design and develop reliable software.
               </motion.p>
 
               <motion.p variants={fadeUp} className="mb-8 leading-relaxed text-base md:text-lg" style={{ color: "var(--text-secondary)" }}>
@@ -128,7 +128,7 @@ export default function About() {
                       className="absolute w-12 h-12 rounded-xl flex flex-col items-center justify-center text-lg glass"
                       style={{ left: x, top: y, boxShadow: "0 0 15px var(--accent-glow)" }}
                       animate={{ y: [0, -6, 0] }}
-                      transition={{ duration: 2 + Math.random(), repeat: Infinity, delay: Math.random() }}
+                      transition={{ duration: 2 + (angle % 3) * 0.25, repeat: Infinity, delay: (angle % 4) * 0.15 }}
                     >
                       {emoji}
                     </motion.div>

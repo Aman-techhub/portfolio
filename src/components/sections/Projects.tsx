@@ -4,6 +4,7 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { ExternalLink, X, ArrowRight } from "lucide-react";
 import { Github } from "@/components/ui/SocialIcons";
 import { PROJECTS, SITE_CONFIG } from "@/lib/constants";
+import GitHubProjectExplorer from "@/components/sections/GitHubProjectExplorer";
 
 import Link from "next/link";
 
@@ -250,7 +251,7 @@ function ProjectCard({
           {project.title}
         </h3>
         <p className="text-xs font-mono mb-2" style={{ color: "var(--accent-light)" }}>{project.subtitle}</p>
-        <p className="text-sm mb-4 line-clamp-2" style={{ color: "var(--text-secondary)" }}>{project.description}</p>
+        <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>{project.description}</p>
 
         {/* Tags */}
         <div className="flex flex-wrap gap-1.5 mb-5">
@@ -313,13 +314,14 @@ function ProjectCard({
 }
 
 // ─── Main Export ──────────────────────────────────────────────────────────
-export default function Projects() {
+export default function Projects({ allProjects = false }: { allProjects?: boolean }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [selectedProject, setSelectedProject] = useState<typeof PROJECTS[0] | null>(null);
+  const displayedProjects = allProjects ? PROJECTS : PROJECTS.filter((project) => project.featured);
 
   return (
-    <section id="projects" className="section-pad relative" style={{ background: "var(--bg-void)" }}>
+    <section id="projects" className="section-pad relative" style={{ background: "var(--bg-void)", scrollMarginTop: "var(--nav-h)" }}>
       <div className="absolute inset-0 pointer-events-none"
         style={{ background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(123,92,250,0.06) 0%, transparent 70%)" }} />
 
@@ -329,18 +331,31 @@ export default function Projects() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="mb-16 text-center"
         >
-          <div className="section-label justify-center mb-4">Selected Work</div>
+          <div className="section-label justify-center mb-4">{allProjects ? "Complete Collection" : "Selected Work"}</div>
           <h2 className="font-bold text-gradient" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
-            Projects That Ship
+            {allProjects ? "All Projects" : "Projects That Ship"}
           </h2>
           <p className="mt-4 max-w-lg mx-auto" style={{ color: "var(--text-secondary)" }}>
-            Real products, real impact. Every project is a story of problem-solving and craft.
+            {allProjects
+              ? "Browse the complete project collection, including detailed case studies and public repositories."
+              : "Real products, real impact. Every project is a story of problem-solving and craft."}
           </p>
         </motion.div>
 
+        {allProjects && <GitHubProjectExplorer />}
+
+        {!allProjects && (
+          <div className="mt-20 mb-8 text-center">
+            <div className="section-label justify-center mb-3">Case Study Highlights</div>
+            <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
+              Start with the projects that have a deeper engineering walkthrough.
+            </p>
+          </div>
+        )}
+
         {/* Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PROJECTS.map((project, i) => (
+          {displayedProjects.map((project, i) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -350,8 +365,17 @@ export default function Projects() {
           ))}
         </div>
 
+        {allProjects && (
+          <div className="mt-12 text-center">
+            <Link href="/" className="btn-ghost inline-flex items-center gap-2">
+              <ArrowRight size={16} className="rotate-180" />
+              Back to Portfolio
+            </Link>
+          </div>
+        )}
+
         {/* GitHub CTA */}
-        <motion.div
+        {!allProjects && <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.5 }}
@@ -367,7 +391,7 @@ export default function Projects() {
             View All on GitHub
             <ArrowRight size={16} />
           </a>
-        </motion.div>
+        </motion.div>}
       </div>
 
       {/* Modal */}

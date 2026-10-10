@@ -2,9 +2,9 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { SKILL_CATEGORIES } from "@/lib/constants";
-import { Code2, Server, Database, Wrench, Cpu, Terminal } from "lucide-react";
+import { Code2, Server, Database, Wrench, Cpu, Terminal, type LucideIcon } from "lucide-react";
 
-const categoryIcons: Record<string, any> = {
+const categoryIcons: Record<string, LucideIcon> = {
   "Languages": Code2,
   "Frontend": Terminal,
   "Backend": Server,

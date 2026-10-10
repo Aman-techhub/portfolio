@@ -7,6 +7,7 @@ import { CaseStudyData, CASE_STUDIES } from "@/lib/case-studies";
 import ArchitectureDiagram from "./ArchitectureDiagram";
 import ChallengeCard from "./ChallengeCard";
 import ApiFlowDoc from "./ApiFlowDoc";
+import BackendDeployment from "./BackendDeployment";
 
 interface CaseStudyViewProps {
   caseStudy: CaseStudyData;
@@ -22,7 +23,7 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
   const nextStudy = nextSlug ? CASE_STUDIES[nextSlug] : null;
 
   return (
-    <article className="min-h-screen relative pb-24" style={{ background: "var(--bg-void)" }}>
+    <article className="case-study-page min-h-screen relative pb-24" style={{ background: "var(--bg-void)" }}>
       {/* Hero Ambient Backdrop */}
       <div
         className="absolute top-0 left-0 right-0 h-[500px] pointer-events-none"
@@ -31,7 +32,7 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
         }}
       />
 
-      <div className="container relative z-10 pt-28">
+      <div className="case-study-content container relative z-10">
         {/* Back Link Breadcrumb */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -58,7 +59,7 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="mb-14"
+          className="mb-20"
         >
           <div className="flex items-center gap-3 mb-4">
             <span
@@ -86,6 +87,12 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
             {caseStudy.tagline}
           </p>
 
+          <div className="flex flex-wrap gap-2 mb-8" aria-label="Technology highlights">
+            {caseStudy.techStack.flatMap((group) => group.items.map((item) => item.name)).slice(0, 8).map((technology) => (
+              <span key={technology} className="tag">{technology}</span>
+            ))}
+          </div>
+
           {/* Action CTAs */}
           <div className="flex flex-wrap gap-4 mb-10">
             {caseStudy.github && (
@@ -110,6 +117,28 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
             )}
           </div>
 
+          {caseStudy.slug === "interviewiq-ai" && (
+            <div className="case-study-demo-panel mb-10" aria-labelledby="interviewiq-demo-heading">
+              <div>
+                <div className="section-label mb-2">Recruiter Quick Tour</div>
+                <h2 id="interviewiq-demo-heading" className="text-xl md:text-2xl font-bold">
+                  See the documented InterviewIQ.AI workflow
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                  The deployed frontend and repository describe a workflow for preparing against a job description, practicing role-specific questions, and reviewing a preparation plan. Use the live link to explore it directly; no demo credentials or private data are provided here.
+                </p>
+              </div>
+              <ol className="case-study-demo-steps">
+                {["Add a job description and resume", "Generate a personalized interview strategy", "Practice technical and behavioral questions", "Review the plan, match score, and feedback"].map((step) => (
+                  <li key={step}>
+                    <CheckCircle size={16} style={{ color: caseStudy.color }} aria-hidden="true" />
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
           {/* Key Facts Summary Cards */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-4 rounded-2xl border" style={{ background: "rgba(123,92,250,0.04)", borderColor: "var(--border-base)" }}>
@@ -131,14 +160,14 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
 
             <div className="p-4 rounded-2xl border" style={{ background: "rgba(245,158,11,0.04)", borderColor: "var(--border-base)" }}>
               <div className="text-xs font-mono uppercase mb-1" style={{ color: "var(--text-muted)" }}>Core Utility</div>
-              <div className="text-sm font-medium line-clamp-2" style={{ color: "var(--text-primary)" }}>{caseStudy.overview.utility}</div>
+              <div className="text-sm font-medium leading-relaxed" style={{ color: "var(--text-primary)" }}>{caseStudy.overview.utility}</div>
             </div>
           </div>
         </motion.div>
 
         {/* ── B. PROBLEM STATEMENT & USER JOURNEY ──────────────────────── */}
-        <section className="mb-16">
-          <div className="card p-6 md:p-8 rounded-3xl mb-8">
+        <section className="case-study-section mb-24">
+          <div className="card p-6 md:p-8 rounded-3xl mb-10">
             <h2 className="text-xl md:text-2xl font-bold mb-4 flex items-center gap-2">
               <ShieldCheck size={22} style={{ color: caseStudy.color }} />
               <span>The Problem Statement & Objective</span>
@@ -151,15 +180,16 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
           {/* User Journey Flow */}
           <div className="card p-6 md:p-8 rounded-3xl">
             <h3 className="text-lg md:text-xl font-bold mb-6">User Journey & Workflow Execution</h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {caseStudy.userJourney.map((j) => (
-                <div key={j.step} className="p-4 rounded-2xl border flex flex-col justify-between" style={{ background: "rgba(123,92,250,0.03)", borderColor: "var(--border-base)" }}>
-                  <div>
+            <div className="journey-stepper">
+              {caseStudy.userJourney.map((j, index) => (
+                <div key={j.step} className="journey-step">
+                  {index < caseStudy.userJourney.length - 1 && <span className="journey-connector" style={{ background: `${caseStudy.color}55` }} aria-hidden="true" />}
+                  <div className="journey-step-card">
                     <span className="font-mono text-xs px-2.5 py-0.5 rounded font-bold mb-3 inline-block" style={{ background: `${caseStudy.color}20`, color: caseStudy.color }}>
                       STEP 0{j.step}
                     </span>
                     <h4 className="font-semibold text-sm mb-1">{j.title}</h4>
-                    <p className="text-xs" style={{ color: "var(--text-secondary)" }}>{j.description}</p>
+                    <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>{j.description}</p>
                   </div>
                 </div>
               ))}
@@ -168,7 +198,7 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
         </section>
 
         {/* Implemented vs Planned Features */}
-        <section className="mb-16 grid md:grid-cols-2 gap-6">
+        <section className="case-study-section mb-24 grid md:grid-cols-2 gap-6">
           <div className="card p-6 rounded-3xl">
             <h3 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: "#34D399" }}>
               <CheckCircle size={18} /> Implemented Features
@@ -199,7 +229,7 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
         </section>
 
         {/* ── C. TECH STACK RATIONALE ─────────────────────────────────── */}
-        <section className="mb-16">
+        <section className="case-study-section mb-24">
           <div className="card p-6 md:p-8 rounded-3xl">
             <h2 className="text-xl md:text-2xl font-bold mb-6 flex items-center gap-2">
               <Layers size={22} style={{ color: caseStudy.color }} />
@@ -227,12 +257,18 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
         </section>
 
         {/* ── D. ARCHITECTURE DIAGRAM ──────────────────────────────────── */}
-        <section className="mb-16">
+        <section className="case-study-section mb-24">
           <ArchitectureDiagram architecture={caseStudy.architecture} color={caseStudy.color} />
         </section>
 
+        {caseStudy.backendDeployment && (
+          <section className="case-study-section mb-24">
+            <BackendDeployment backend={caseStudy.backendDeployment} color={caseStudy.color} />
+          </section>
+        )}
+
         {/* ── E. CHALLENGES & SOLUTIONS ────────────────────────────────── */}
-        <section className="mb-16">
+        <section className="case-study-section mb-24">
           <h2 className="text-xl md:text-2xl font-bold mb-6">Verified Engineering Challenges & Solutions</h2>
           <div className="grid md:grid-cols-2 gap-6">
             {caseStudy.challenges.map((c, i) => (
@@ -242,12 +278,12 @@ export default function CaseStudyView({ caseStudy }: CaseStudyViewProps) {
         </section>
 
         {/* ── F. API & DATA FLOW ───────────────────────────────────────── */}
-        <section className="mb-16">
+        <section className="case-study-section mb-24">
           <ApiFlowDoc flows={caseStudy.apiFlows} color={caseStudy.color} />
         </section>
 
         {/* ── G. ENGINEERING TRADE-OFFS & DECISIONS ─────────────────────── */}
-        <section className="mb-16">
+        <section className="case-study-section mb-24">
           <div className="card p-6 md:p-8 rounded-3xl">
             <h2 className="text-xl md:text-2xl font-bold mb-6 flex items-center gap-2">
               <Scale size={22} style={{ color: caseStudy.color }} />

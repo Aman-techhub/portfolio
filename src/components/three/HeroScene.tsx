@@ -1,7 +1,7 @@
 "use client";
-import { useRef, useEffect } from "react";
+import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Points, PointMaterial, Float, MeshDistortMaterial, Sphere, Torus, Icosahedron, OrbitControls } from "@react-three/drei";
+import { Points, PointMaterial, Float, MeshDistortMaterial, Sphere, Torus, Icosahedron } from "@react-three/drei";
 import * as THREE from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -10,23 +10,29 @@ function ParticleField({ count = 2500 }: { count?: number }) {
   const mesh = useRef<THREE.Points>(null!);
   const { mouse } = useThree();
 
-  const positions = new Float32Array(count * 3);
-  const colors = new Float32Array(count * 3);
+  const { positions, colors } = useMemo(() => {
+    const nextPositions = new Float32Array(count * 3);
+    const nextColors = new Float32Array(count * 3);
 
-  for (let i = 0; i < count; i++) {
-    const r = 12 + Math.random() * 8;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    positions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    positions[i * 3 + 2] = r * Math.cos(phi);
+    for (let i = 0; i < count; i++) {
+      const seed = (i * 9301 + 49297) % 233280 / 233280;
+      const secondarySeed = (i * 49297 + 9301) % 233280 / 233280;
+      const colorSeed = (i * 23399 + 17) % 233280 / 233280;
+      const r = 12 + seed * 8;
+      const theta = secondarySeed * Math.PI * 2;
+      const phi = Math.acos(2 * colorSeed - 1);
+      nextPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      nextPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      nextPositions[i * 3 + 2] = r * Math.cos(phi);
 
-    const t = Math.random();
-    // Violet → Blue gradient
-    colors[i * 3]     = 0.48 + t * 0.24;
-    colors[i * 3 + 1] = 0.36 + t * 0.25;
-    colors[i * 3 + 2] = 0.98;
-  }
+      const t = seed;
+      nextColors[i * 3] = 0.48 + t * 0.24;
+      nextColors[i * 3 + 1] = 0.36 + t * 0.25;
+      nextColors[i * 3 + 2] = 0.98;
+    }
+
+    return { positions: nextPositions, colors: nextColors };
+  }, [count]);
 
   useFrame((state) => {
     if (!mesh.current) return;
@@ -154,7 +160,9 @@ function SceneCamera({ scrollY }: { scrollY: number }) {
   const { camera } = useThree();
 
   useFrame(() => {
-    (camera as THREE.PerspectiveCamera).position.y += (-scrollY * 0.003 - camera.position.y) * 0.05;
+    // Three.js camera state is intentionally mutated on each animation frame.
+    // eslint-disable-next-line react-hooks/immutability
+    camera.position.y += (-scrollY * 0.003 - camera.position.y) * 0.05;
   });
 
   return null;

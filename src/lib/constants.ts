@@ -68,7 +68,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["React", "Node.js", "Express", "MongoDB", "Generative AI", "Auth"],
     color: "#7B5CFA",
     gradient: "from-violet-600/20 via-indigo-600/10 to-transparent",
-    github: "https://github.com/Aman-techhub",
+    github: "https://github.com/Aman-techhub/InterviewAi",
     icon: "🧠",
     featured: true,
     year: "2026",
@@ -94,7 +94,6 @@ export const PROJECTS: ProjectItem[] = [
     color: "#3B82F6",
     gradient: "from-blue-600/20 via-cyan-600/10 to-transparent",
     github: "https://github.com/Aman-techhub/Ai-resume-Builder",
-    live: "https://github.com/Aman-techhub/Ai-resume-Builder",
     icon: "📄",
     featured: true,
     year: "2026",
@@ -308,133 +307,54 @@ export const TIMELINE = [
   },
 ];
 
-// ─── ACHIEVEMENTS ─────────────────────────────────────────
-export const ACHIEVEMENTS = [
-  {
-    id: "cbse-10th",
-    title: "Class 10th CBSE",
-    subtitle: "Academic Distinction 🌟",
-    description: "Achieved 95% aggregate score in CBSE Board Examinations.",
-    year: "2020",
-    badge: "🏆",
-    color: "#10B981",
-    stat: "95%",
-  },
-  {
-    id: "cbse-12th",
-    title: "Class 12th CBSE",
-    subtitle: "Academic Excellence 📜",
-    description: "Achieved 90% aggregate score in CBSE Senior Secondary Examinations.",
-    year: "2022",
-    badge: "🎓",
-    color: "#3B82F6",
-    stat: "90%",
-  },
-  {
-    id: "connectra-app",
-    title: "Connectra Video App",
-    subtitle: "WebRTC Shipped 🎥",
-    description: "Designed & deployed a live real-time video conferencing application on Vercel.",
-    year: "2026",
-    badge: "📹",
-    color: "#7B5CFA",
-    stat: "Live Project",
-  },
-  {
-    id: "github-repos",
-    title: "GitHub Portfolio",
-    subtitle: "Public Repositories 🚀",
-    description: "Built & open-sourced 8+ software projects across WebRTC, AI tools, and full-stack web.",
-    year: "2026",
-    badge: "💻",
-    color: "#F59E0B",
-    stat: "8+ Repos",
-  },
-  {
-    id: "interviewiq-app",
-    title: "InterviewIQ.AI",
-    subtitle: "AI Interview Prep 🧠",
-    description: "Architected AI-driven interview feedback system with full-stack MongoDB integration.",
-    year: "2026",
-    badge: "🧠",
-    color: "#818CF8",
-    stat: "AI Product",
-  },
-  {
-    id: "resume-xpert",
-    title: "Resume Xpert",
-    subtitle: "Smart Resume Builder 📄",
-    description: "Engineered real-time ATS resume generator with template rendering & PDF export.",
-    year: "2026",
-    badge: "📄",
-    color: "#EC4899",
-    stat: "Full-Stack",
-  },
-];
-
 // ─── CERTIFICATIONS ───────────────────────────────────────
 export const CERTIFICATIONS = [
   {
     id: "deloitte-data-analytics",
     title: "Deloitte Data Analytics Job Simulation",
     issuer: "Deloitte",
-    description: "Completed hands-on simulation focusing on data analysis, visualization, and business intelligence strategies.",
+    description: "Hands-on simulation focused on data analysis, visualization, and business intelligence.",
     year: "2025",
-    badge: "📊",
+    icon: "chart",
     color: "#10B981",
-    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
   },
   {
     id: "tata-genai-analytics",
     title: "Tata – GenAI Powered Data Analytics Job Simulation",
     issuer: "Tata Group",
-    description: "Applied generative AI techniques to solve real-world data analytics challenges and derive actionable insights.",
+    description: "Applied generative AI techniques to data analytics challenges.",
     year: "2025",
-    badge: "🤖",
+    icon: "ai",
     color: "#3B82F6",
-    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
   },
   {
     id: "siemens-project-manager",
     title: "Siemens Mobility – Commercial Project Manager Job Simulation",
     issuer: "Siemens Mobility",
-    description: "Gained experience in project planning, stakeholder management, and commercial decision-making processes.",
+    description: "Experience with project planning, stakeholder management, and commercial decision-making.",
     year: "2025",
-    badge: "⚙️",
+    icon: "project",
     color: "#06B6D4",
-    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
   },
   {
     id: "deloitte-cybersecurity",
     title: "Deloitte Certified Cybersecurity Simulation",
     issuer: "Deloitte",
-    description: "Developed understanding of security frameworks, threat analysis, and risk mitigation strategies.",
+    description: "Developed an understanding of security frameworks, threat analysis, and risk mitigation.",
     year: "2025",
-    badge: "🛡️",
+    icon: "security",
     color: "#7B5CFA",
-    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
   },
   {
     id: "ai-appreciate-badge",
     title: "AI Appreciate Badge – AI For All",
     issuer: "AI For All",
-    description: "Demonstrated foundational knowledge in artificial intelligence concepts and applications.",
+    description: "Demonstrated foundational knowledge of artificial intelligence concepts and applications.",
     year: "2025",
-    badge: "🌟",
+    icon: "brain",
     color: "#F59E0B",
-    link: "https://www.linkedin.com/in/aman-kumar-chauhan-06b498335/details/certifications/",
   },
 ];
-
-// ─── GITHUB STATS ─────────────────────────────────────────
-export const GITHUB_STATS = {
-  commits: "500+",
-  repos: "8+",
-  prs: "20+",
-  stars: "10+",
-  contributions: "350+",
-  streak: "Active",
-};
 
 // ─── EASTER EGGS ──────────────────────────────────────────
 export const KONAMI_CODE = [
@@ -453,4 +373,3 @@ export const ACHIEVEMENT_DEFS = [
   { id: "contact",        title: "Let's Connect!",  desc: "Clicked the contact CTA",    icon: "🤝" },
   { id: "resume",         title: "Resume Snatcher", desc: "Downloaded the resume",      icon: "📄" },
 ];
-

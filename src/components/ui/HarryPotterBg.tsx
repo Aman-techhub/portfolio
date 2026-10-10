@@ -1,20 +1,17 @@
 "use client";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function HarryPotterBg() {
-  const [particles, setParticles] = useState<Array<{ id: number; x: number; size: number; duration: number; delay: number; color: string }>>([]);
-
-  useEffect(() => {
-    // Generate vibrant magical embers and spell sparks
+  const [particles] = useState<Array<{ id: number; x: number; size: number; duration: number; delay: number; color: string }>>(() => {
     const colors = [
-      "rgba(245, 158, 11, 0.8)",  // Golden Snitch Gold
-      "rgba(168, 85, 247, 0.75)", // Spell Violet
-      "rgba(59, 130, 246, 0.7)",  // Lumos Blue
-      "rgba(236, 72, 153, 0.7)",  // Spell Pink
+      "rgba(245, 158, 11, 0.8)",
+      "rgba(168, 85, 247, 0.75)",
+      "rgba(59, 130, 246, 0.7)",
+      "rgba(236, 72, 153, 0.7)",
     ];
 
-    const p = Array.from({ length: 36 }).map((_, i) => ({
+    return Array.from({ length: 36 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
       size: Math.random() * 3.5 + 1.5,
@@ -22,8 +19,7 @@ export default function HarryPotterBg() {
       delay: Math.random() * 7,
       color: colors[i % colors.length],
     }));
-    setParticles(p);
-  }, []);
+  });
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden select-none" aria-hidden="true">
@@ -83,32 +79,32 @@ export default function HarryPotterBg() {
           <circle cx="100" cy="50" r="13" fill="url(#snitchGold)" stroke="#FFD700" strokeWidth="1.5" />
           
           {/* Left Wing (Fluttering) */}
-          <motion.path
-            d="M 87 50 C 55 15, 15 20, 5 48 C 25 42, 60 38, 87 50 Z"
-            fill="rgba(255, 215, 0, 0.25)"
-            stroke="#FFD700"
-            strokeWidth="1.2"
-            animate={{ d: [
-              "M 87 50 C 55 15, 15 20, 5 48 C 25 42, 60 38, 87 50 Z",
-              "M 87 50 C 55 35, 15 40, 5 58 C 25 52, 60 48, 87 50 Z",
-              "M 87 50 C 55 15, 15 20, 5 48 C 25 42, 60 38, 87 50 Z"
-            ] }}
+          <motion.g
+            animate={{ scaleY: [1, 0.8, 1] }}
             transition={{ duration: 0.25, repeat: Infinity, ease: "linear" }}
-          />
+            style={{ transformOrigin: "87px 50px" }}
+          >
+            <path
+              d="M 87 50 C 55 15, 15 20, 5 48 C 25 42, 60 38, 87 50 Z"
+              fill="rgba(255, 215, 0, 0.25)"
+              stroke="#FFD700"
+              strokeWidth="1.2"
+            />
+          </motion.g>
           
           {/* Right Wing (Fluttering) */}
-          <motion.path
-            d="M 113 50 C 145 15, 185 20, 195 48 C 175 42, 140 38, 113 50 Z"
-            fill="rgba(255, 215, 0, 0.25)"
-            stroke="#FFD700"
-            strokeWidth="1.2"
-            animate={{ d: [
-              "M 113 50 C 145 15, 185 20, 195 48 C 175 42, 140 38, 113 50 Z",
-              "M 113 50 C 145 35, 185 40, 195 58 C 175 52, 140 48, 113 50 Z",
-              "M 113 50 C 145 15, 185 20, 195 48 C 175 42, 140 38, 113 50 Z"
-            ] }}
+          <motion.g
+            animate={{ scaleY: [1, 0.8, 1] }}
             transition={{ duration: 0.25, repeat: Infinity, ease: "linear" }}
-          />
+            style={{ transformOrigin: "113px 50px" }}
+          >
+            <path
+              d="M 113 50 C 145 15, 185 20, 195 48 C 175 42, 140 38, 113 50 Z"
+              fill="rgba(255, 215, 0, 0.25)"
+              stroke="#FFD700"
+              strokeWidth="1.2"
+            />
+          </motion.g>
 
           <defs>
             <radialGradient id="snitchGold" cx="30%" cy="30%" r="70%">

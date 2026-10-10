@@ -1,13 +1,13 @@
 "use client";
 import { useRef, useState } from "react";
+import type { ComponentType } from "react";
 import { motion, useInView } from "framer-motion";
-import { Send, Mail, MapPin, Clock, Copy, Check } from "lucide-react";
+import { Send, MapPin, Clock, Copy, Check } from "lucide-react";
 import { Github, Linkedin, Twitter } from "@/components/ui/SocialIcons";
 import { SITE_CONFIG } from "@/lib/constants";
-import MagneticButton from "@/components/ui/MagneticButton";
 
 function SocialLink({ href, icon: Icon, label, handle }: {
-  href: string; icon: any; label: string; handle: string;
+  href: string; icon: ComponentType<{ size?: number }>; label: string; handle: string;
 }) {
   return (
     <motion.a
@@ -42,23 +42,37 @@ export default function Contact() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [copied, setCopied] = useState(false);
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formStatus, setFormStatus] = useState<"idle" | "opening" | "error">("idle");
 
   const copyEmail = () => {
-    navigator.clipboard.writeText(SITE_CONFIG.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard.writeText(SITE_CONFIG.email)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => setCopied(false));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSending(true);
-    setTimeout(() => {
-      setSending(false);
-      setSent(true);
-    }, 1500);
+    if (isSubmitting) return;
+
+    const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
+    if (!formData.name.trim() || !emailIsValid || !formData.message.trim()) {
+      setFormStatus("error");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setFormStatus("opening");
+    const subject = encodeURIComponent(formData.subject.trim() || `Portfolio message from ${formData.name.trim()}`);
+    const body = encodeURIComponent(`From: ${formData.name.trim()} <${formData.email.trim()}>\n\n${formData.message.trim()}`);
+    window.setTimeout(() => {
+      window.location.assign(`mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`);
+      setIsSubmitting(false);
+    }, 250);
   };
 
   const socials = [
@@ -78,15 +92,16 @@ export default function Contact() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+          className="contact-header text-center mb-16"
         >
           <div className="section-label justify-center mb-4">Contact</div>
           <h2 className="font-bold text-gradient" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
-            Let's Build Something
+            Let&apos;s Build Something Meaningful
           </h2>
-          <p className="mt-4 max-w-md mx-auto" style={{ color: "var(--text-secondary)" }}>
-            Open for internships, full-time roles, freelance projects, and technical collabs.
-            Let's make something memorable.
+          <p className="mt-4 max-w-xl mx-auto text-center" style={{ color: "var(--text-secondary)" }}>
+            I&apos;m open to software engineering internships, full-stack development opportunities,
+            and collaborations on useful AI-powered products. If you think my work could be a fit,
+            I&apos;d be glad to connect.
           </p>
         </motion.div>
 
@@ -98,7 +113,7 @@ export default function Contact() {
           className="flex flex-col items-center mb-16"
         >
           <motion.div
-            className="relative group cursor-pointer flex items-center gap-4"
+            className="contact-email relative group cursor-pointer flex items-center justify-center gap-4"
             onClick={copyEmail}
             whileHover={{ scale: 1.02 }}
           >
@@ -121,33 +136,14 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-4xl mx-auto">
+        <div className="contact-grid grid md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto items-stretch">
           {/* Form */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            {sent ? (
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                className="card p-8 text-center h-full flex flex-col items-center justify-center gap-4"
-              >
-                <div className="text-5xl">🚀</div>
-                <h3 className="text-xl font-bold text-gradient">Message sent!</h3>
-                <p style={{ color: "var(--text-secondary)" }}>
-                  I'll get back to you within 24 hours.
-                </p>
-                <button
-                  className="btn-ghost text-sm px-5 py-2 mt-2"
-                  onClick={() => { setSent(false); setFormData({ name: "", email: "", message: "" }); }}
-                >
-                  Send another
-                </button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} className="card p-6 flex flex-col gap-4">
+            <form onSubmit={handleSubmit}             className="card p-6 flex h-full flex-col gap-4" noValidate>
                 <h3 className="font-semibold text-lg mb-2" style={{ color: "var(--text-primary)" }}>
                   Send a message
                 </h3>
@@ -157,10 +153,11 @@ export default function Contact() {
                   { id: "email",   label: "Your Email",   type: "email", placeholder: "you@example.com" },
                 ].map(({ id, label, type, placeholder }) => (
                   <div key={id}>
-                    <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-secondary)" }}>
+                    <label htmlFor={id} className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-secondary)" }}>
                       {label}
                     </label>
                     <input
+                      id={id}
                       type={type}
                       required
                       placeholder={placeholder}
@@ -174,16 +171,39 @@ export default function Contact() {
                       }}
                       onFocus={(e) => (e.currentTarget.style.borderColor = "var(--accent)")}
                       onBlur={(e) => (e.currentTarget.style.borderColor = "var(--border-base)")}
+                      aria-invalid={formStatus === "error" && id === "email"}
                     />
                   </div>
                 ))}
 
                 <div>
-                  <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-secondary)" }}>
+                  <label htmlFor="subject" className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-secondary)" }}>
+                    Subject <span style={{ color: "var(--text-muted)" }}>(optional)</span>
+                  </label>
+                  <input
+                    id="subject"
+                    type="text"
+                    placeholder="Internship opportunity"
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl text-sm transition-all duration-200 outline-none"
+                    style={{
+                      background: "rgba(123,92,250,0.05)",
+                      border: "1px solid var(--border-base)",
+                      color: "var(--text-primary)",
+                    }}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "var(--accent)")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "var(--border-base)")}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-secondary)" }}>
                     Message
                   </label>
                   <textarea
                     required
+                    id="message"
                     rows={5}
                     placeholder="Tell me about your project or opportunity..."
                     value={formData.message}
@@ -199,31 +219,30 @@ export default function Contact() {
                   />
                 </div>
 
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="text-xs leading-relaxed"
+                  style={{ color: formStatus === "error" ? "var(--error, #f87171)" : "var(--text-muted)" }}
+                >
+                  {formStatus === "error"
+                    ? "Please enter your name, a valid email address, and a message."
+                    : formStatus === "opening"
+                      ? "Opening your email app with this message. It has not been sent yet."
+                      : "This opens a pre-filled email draft in your email application."}
+                </p>
+
                 <motion.button
                   type="submit"
+                  disabled={isSubmitting}
                   className="btn-primary flex items-center justify-center gap-2 mt-2"
-                  disabled={sending}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  {sending ? (
-                    <>
-                      <motion.div
-                        className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-                      />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send size={16} />
-                      Send Message
-                    </>
-                  )}
+                  <Send size={16} />
+                  {isSubmitting ? "Opening Email App..." : "Open Email Draft"}
                 </motion.button>
               </form>
-            )}
           </motion.div>
 
           {/* Right side — socials + info */}
@@ -231,7 +250,7 @@ export default function Contact() {
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.3, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col gap-4"
+            className="contact-side flex flex-col gap-4"
           >
             {/* Status */}
             <div className="card p-5 flex items-center gap-4">

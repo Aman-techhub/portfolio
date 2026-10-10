@@ -18,6 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-ebon-eight-ud3l5cw2ql.vercel.app"),
   title: "Aman Chauhan — Software Engineer & Full-Stack Developer",
   description:
     "Portfolio of Aman Chauhan — Computer Science engineering student building AI-powered products, full-stack web applications, and real-time WebRTC tools.",
@@ -27,6 +28,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Aman Chauhan" }],
   creator: "Aman Chauhan",
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",

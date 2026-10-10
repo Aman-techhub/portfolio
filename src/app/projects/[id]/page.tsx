@@ -26,12 +26,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
+    alternates: {
+      canonical: `/projects/${caseStudy.slug}`,
+    },
     title: `${caseStudy.title} — Architectural Case Study | Aman Chauhan`,
     description: `${caseStudy.subtitle}. ${caseStudy.tagline}`,
     openGraph: {
       title: `${caseStudy.title} Case Study — Aman Chauhan`,
       description: caseStudy.subtitle,
       type: "article",
+      url: `https://portfolio-ebon-eight-ud3l5cw2ql.vercel.app/projects/${caseStudy.slug}`,
     },
   };
 }

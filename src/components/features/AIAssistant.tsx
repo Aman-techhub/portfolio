@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Bot, Minimize2 } from "lucide-react";
-import { SITE_CONFIG, PROJECTS, ACHIEVEMENTS } from "@/lib/constants";
+import { SITE_CONFIG, PROJECTS } from "@/lib/constants";
 
 type Message = { role: "user" | "bot"; text: string };
 
@@ -10,14 +10,14 @@ const RESPONSES: Record<string, string> = {
   hello: "Hey! 👋 I'm Aman's portfolio assistant. Ask me about his projects, skills, or how to hire him!",
   hi: "Hi there! I can help you learn about Aman, his work, or how to get in touch. What would you like to know?",
   skills: "Aman is proficient in React, Next.js, TypeScript, Three.js, Python, Node.js, and more! He specializes in building immersive UIs and full-stack apps.",
-  projects: `Aman has built ${PROJECTS.length} featured projects including NeuralDash (AI analytics), AetherUI (component library), and Orbitron (Awwwards SOTD). Check the Projects section for details!`,
-  hackathon: `Aman has won ${ACHIEVEMENTS.filter(a => a.id.includes("sih") || a.id.includes("hack")).length > 0 ? "multiple" : "several"} hackathons including Smart India Hackathon (national winner) and HackMIT (runner-up). He has 6 podium finishes!`,
-  experience: "Aman has interned at tech companies, working on React frontends and Node.js backends. He reduced API latency by 40% at one of his internships!",
+  projects: `Aman has built ${PROJECTS.length} documented projects, including InterviewIQ.AI, Resume Xpert, Connectra, GupShup, AssetFlow, and 3D Design & Scroll. Check the Projects section for details!`,
+  hackathon: "I don't have verified hackathon awards listed to share, but you can explore Aman's documented projects and professional development entries.",
+  experience: "Aman's current profile focuses on computer science studies, full-stack development, AI-powered products, and real-time web applications.",
   contact: `You can reach Aman at ${SITE_CONFIG.email} or through the contact form below. He typically responds within 24 hours!`,
   hire: `Aman is open to SDE internships, full-time roles, freelance projects, and hackathon collaborations. Email him at ${SITE_CONFIG.email}!`,
   resume: "You can download Aman's resume using the Download CV button in the hero section, or press ⌘K and type 'resume'!",
-  github: `Check out Aman's GitHub at ${SITE_CONFIG.github} — he has 2.3k+ stars and 1.2k+ commits!`,
-  threejs: "Aman loves Three.js and WebGL! His project Orbitron (a 3D solar system explorer) won Awwwards Site of the Day using React Three Fiber and custom GLSL shaders.",
+  github: `Check out Aman's public GitHub profile at ${SITE_CONFIG.github} for current repositories and activity.`,
+  threejs: "Aman uses Three.js and WebGL in the documented 3D Design & Scroll project.",
   default: "That's a great question! I'd suggest reaching out to Aman directly at " + SITE_CONFIG.email + " for a detailed conversation. Is there something specific about his skills or projects I can help with?",
 };
 
@@ -56,10 +56,11 @@ export default function AIAssistant() {
     setInput("");
     setTyping(true);
 
+    const responseDelay = 1100;
     setTimeout(() => {
       setTyping(false);
       setMessages((m) => [...m, { role: "bot", text: getResponse(text) }]);
-    }, 800 + Math.random() * 600);
+    }, responseDelay);
   };
 
   return (

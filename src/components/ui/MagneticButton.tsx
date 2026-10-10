@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface MagneticButtonProps {
@@ -58,7 +58,7 @@ export default function MagneticButton({
         <Tag
           href={href}
           onClick={onClick}
-          target={href ? "_blank" : undefined}
+          target={href?.startsWith("http") ? "_blank" : undefined}
           rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
           className={cn(
             variant === "primary" ? "btn-primary" : "btn-ghost",

@@ -12,7 +12,6 @@ export default function CustomCursor() {
   const smoothX = useSpring(cursorX, springConfig);
   const smoothY = useSpring(cursorY, springConfig);
 
-  const isHovering = useRef(false);
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

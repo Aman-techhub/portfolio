@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Hash, ExternalLink, Download, Mail, Zap } from "lucide-react";
+import { Search, Hash, Download, Mail, Zap } from "lucide-react";
 import { Github } from "@/components/ui/SocialIcons";
 import { SITE_CONFIG, NAV_LINKS } from "@/lib/constants";
 
@@ -56,7 +56,7 @@ export default function CommandPalette({ open, onClose, onMatrix }: CommandPalet
       description: SITE_CONFIG.email,
       icon: <Mail size={14} />,
       shortcut: "⌘E",
-      action: () => { window.location.href = `mailto:${SITE_CONFIG.email}`; onClose(); },
+      action: () => { window.location.assign(`mailto:${SITE_CONFIG.email}`); onClose(); },
       group: "Actions",
     },
     {
@@ -87,8 +87,12 @@ export default function CommandPalette({ open, onClose, onMatrix }: CommandPalet
   const groups = [...new Set(filtered.map((c) => c.group))];
 
   useEffect(() => {
-    setSelected(0);
-    setQuery("");
+    if (!open) return;
+    const frame = window.requestAnimationFrame(() => {
+      setSelected(0);
+      setQuery("");
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [open]);
 
   useEffect(() => {

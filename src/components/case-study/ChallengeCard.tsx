@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { AlertTriangle, ShieldCheck, Wrench, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, Wrench, CheckCircle2 } from "lucide-react";
 import { ChallengeItem } from "@/lib/case-studies";
 
 interface ChallengeCardProps {
@@ -15,7 +15,7 @@ export default function ChallengeCard({ challenge, index, color }: ChallengeCard
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1, duration: 0.5 }}
-      className="card p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between"
+      className="card p-6 rounded-2xl relative flex flex-col justify-between"
     >
       <div>
         {/* Title */}
@@ -32,9 +32,9 @@ export default function ChallengeCard({ challenge, index, color }: ChallengeCard
         </div>
 
         {/* Breakdown grid */}
-        <div className="space-y-3.5 text-xs md:text-sm">
+        <div className="space-y-4 text-xs md:text-sm">
           {/* Problem */}
-          <div className="p-3.5 rounded-xl border" style={{ background: "rgba(239,68,68,0.05)", borderColor: "rgba(239,68,68,0.2)" }}>
+          <div className="challenge-detail">
             <div className="flex items-center gap-1.5 font-semibold font-mono text-xs uppercase mb-1" style={{ color: "#F87171" }}>
               <AlertTriangle size={14} />
               <span>The Problem</span>
@@ -43,16 +43,15 @@ export default function ChallengeCard({ challenge, index, color }: ChallengeCard
           </div>
 
           {/* Impact */}
-          <div className="p-3.5 rounded-xl border" style={{ background: "rgba(245,158,11,0.05)", borderColor: "rgba(245,158,11,0.2)" }}>
+          <div className="challenge-detail">
             <div className="flex items-center gap-1.5 font-semibold font-mono text-xs uppercase mb-1" style={{ color: "#FBBF24" }}>
-              <ShieldCheck size={14} />
-              <span>Why It Mattered</span>
+              <span>Outcome context</span>
             </div>
             <p style={{ color: "var(--text-secondary)" }}>{challenge.whyItMattered}</p>
           </div>
 
           {/* Solution */}
-          <div className="p-3.5 rounded-xl border" style={{ background: "rgba(123,92,250,0.05)", borderColor: "rgba(123,92,250,0.2)" }}>
+          <div className="challenge-detail">
             <div className="flex items-center gap-1.5 font-semibold font-mono text-xs uppercase mb-1" style={{ color: "var(--accent-light)" }}>
               <Wrench size={14} />
               <span>Implemented Engineering Solution</span>

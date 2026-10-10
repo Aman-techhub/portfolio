@@ -1,10 +1,12 @@
 "use client";
 import { motion, useScroll, useSpring } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { Heart, ArrowUp } from "lucide-react";
 import { Github, Linkedin, Twitter } from "@/components/ui/SocialIcons";
 import { SITE_CONFIG, NAV_LINKS } from "@/lib/constants";
 
 export default function Footer() {
+  const pathname = usePathname();
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
@@ -76,7 +78,11 @@ export default function Footer() {
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <button
-                    onClick={() => document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" })}
+                    onClick={() => {
+                      const target = document.querySelector(link.href);
+                      if (target) target.scrollIntoView({ behavior: "smooth" });
+                      else if (pathname !== "/") window.location.assign(`/${link.href}`);
+                    }}
                     className="text-sm transition-all duration-200 text-left"
                     style={{ color: "var(--text-secondary)" }}
                     onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text-primary)")}

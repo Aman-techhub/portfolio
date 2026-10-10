@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
-import { ArrowDown, Download, Sparkles, Mail } from "lucide-react";
+import { ArrowRight, Download, Sparkles, Mail } from "lucide-react";
 import { Github, Linkedin, Twitter } from "@/components/ui/SocialIcons";
 import { SITE_CONFIG } from "@/lib/constants";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -223,12 +223,11 @@ export default function Hero() {
         {/* CTAs */}
         <motion.div variants={itemVariants} className="flex flex-wrap items-center justify-center gap-4 mb-10">
           <MagneticButton
-            href="#projects"
+            href="/projects"
             variant="primary"
-            onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
           >
             Explore My Work
-            <ArrowDown size={16} />
+            <ArrowRight size={16} />
           </MagneticButton>
 
           <a

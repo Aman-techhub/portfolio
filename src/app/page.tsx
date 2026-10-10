@@ -43,7 +43,10 @@ export default function Home() {
 
   // Detect mobile
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
+    const frame = window.requestAnimationFrame(() => {
+      setIsMobile(window.innerWidth < 768);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   // Achievement system (auto-tracks interactions)

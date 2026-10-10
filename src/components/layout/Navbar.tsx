@@ -1,9 +1,9 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { Menu, X, Terminal } from "lucide-react";
-import { SITE_CONFIG, NAV_LINKS } from "@/lib/constants";
-import MagneticButton from "@/components/ui/MagneticButton";
+import { NAV_LINKS } from "@/lib/constants";
 
 interface NavbarProps {
   onOpenCommand?: () => void;
@@ -13,6 +13,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -40,7 +41,11 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
   const scrollTo = (href: string) => {
     setMobileOpen(false);
     const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (pathname !== "/") window.location.assign(`/${href}`);
   };
 
   return (
@@ -61,7 +66,8 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
         <div className="container flex items-center justify-between h-[72px]">
           {/* Logo */}
           <motion.a
-            href="#"
+            href="/"
+            aria-label="Aman Chauhan home"
             className="flex items-center gap-3 group"
             whileHover={{ scale: 1.02 }}
           >
@@ -147,6 +153,8 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
               className="md:hidden p-2 rounded-lg"
               style={{ color: "var(--text-primary)" }}
               onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 export function useMousePosition() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });

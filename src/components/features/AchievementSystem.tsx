@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useCallback } from "react";
+import { useEffect } from "react";
 import { toast } from "sonner";
 import { ACHIEVEMENT_DEFS } from "@/lib/constants";
 
